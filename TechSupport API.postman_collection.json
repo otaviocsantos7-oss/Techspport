@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "TechSupport API - MySQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Use conta administrativa. Execute Criar, Atualizar e Excluir na ordem. Use HTTPS na hospedagem."
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{email}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{senha}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/TCC-otavio"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "senha",
+      "value": ""
+    },
+    {
+      "key": "chamado_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar chamados",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api.php"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Criar chamado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Teste Postman\",\n  \"descricao\": \"Teste de abertura de chamado\",\n  \"categoria\": \"Software\",\n  \"prioridade\": \"Média\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"chamado_id\", pm.response.json().chamado.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Atualizar chamado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api.php?id={{chamado_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Em andamento\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Excluir chamado",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api.php?id={{chamado_id}}"
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
